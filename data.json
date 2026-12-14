@@ -194,6 +194,40 @@
      "source_project": "1214 둠스데이 3",
      "request_index": 7,
      "workflow_status": "편집최종 삽입 완료(편집자 검수 대기)"
+    },
+    {
+     "label": "천천히 강렬하게 (1)",
+     "work": "タンタラの詩",
+     "ch": "히비쿠",
+     "title": "",
+     "ko": "",
+     "yt": "",
+     "script": "",
+     "folder": "천천히 강렬하게(1)",
+     "file": "천천히 강렬하게(1)_",
+     "link": "https://www.youtube.com/shorts/RcujJ365Hsg",
+     "desc": "",
+     "brief": "1960년대 시골 학교. 이 검사로 머리를 잘리고 육성회비를 못 내 매를 맞는 어린 민자 → 돈을 안 낸 진짜 이유(선생님들의 속셈). 레퍼런스 멜로컷 655만.",
+     "source_project": "1214 천천히 강렬하게",
+     "request_index": 8,
+     "workflow_status": "원본 다운로드 중"
+    },
+    {
+     "label": "천천히 강렬하게 (2)",
+     "work": "タンタラの詩",
+     "ch": "히비쿠",
+     "title": "",
+     "ko": "",
+     "yt": "",
+     "script": "",
+     "folder": "천천히 강렬하게(2)",
+     "file": "천천히 강렬하게(2)_",
+     "link": "https://www.youtube.com/shorts/ja01zmn3Se0",
+     "desc": "",
+     "brief": "민희가 민자를 「언니」라 부르자 할머니가 밥상을 엎은 이유 → 양자가 민자의 친엄마라는 사실을 숨기려던 것. 레퍼런스 멜로컷 187만.",
+     "source_project": "1214 천천히 강렬하게 2",
+     "request_index": 9,
+     "workflow_status": "원본 다운로드 중"
     }
    ]
   },
