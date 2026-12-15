@@ -212,7 +212,7 @@
     <div class="brand">
       <div class="t"><b>S-Way</b> 업로드 노트</div>
       <div class="s">UPLOAD LOG</div>
-      <div class="ver" id="ver">v48</div>
+      <div class="ver" id="ver">v49</div>
     </div>
     <button class="upbtn" id="upd">🔄 업데이트</button>
     <div class="uphint" id="uphint"></div>
@@ -1111,10 +1111,11 @@
   function descBlock(e){
     var d=(e.desc||"").replace(/\r/g,"").trim();
     if(!d) return "";
-    var lines=d.split("\n").map(function(x){return x.trim();}).filter(function(x){return x;});
-    if(lines.length<2) return lines.join("");
-    var work=lines[0], tags=lines.slice(1).join(" ");
-    return work+"\n\n"+tags;      // 작품명 → 빈 줄 → 해시태그
+    // 적힌 줄바꿈을 그대로 살린다(히비쿠처럼 작품 정보·소개 여러 줄인 설명란이 한 줄로 뭉개지던 버그, 2026-12-15)
+    var lines=d.split("\n").map(function(x){return x.replace(/\s+$/,"");});
+    if(lines.length===2 && lines[0].trim() && lines[1].trim())
+      return lines[0].trim()+"\n\n"+lines[1].trim();   // 옛 형식(작품명\n태그): 사이에 빈 줄
+    return lines.join("\n").replace(/\n{3,}/g,"\n\n");
   }
   function kakaoText(){
     var day=state.days.find(function(x){ return x.date===sel; });
