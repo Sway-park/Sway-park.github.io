@@ -212,7 +212,7 @@
     <div class="brand">
       <div class="t"><b>S-Way</b> 업로드 노트</div>
       <div class="s">UPLOAD LOG</div>
-      <div class="ver" id="ver">v49</div>
+      <div class="ver" id="ver">v50</div>
     </div>
     <button class="upbtn" id="upd">🔄 업데이트</button>
     <div class="uphint" id="uphint"></div>
@@ -425,8 +425,24 @@
     if(!state.days.some(function(d){return d.date===sel;})) sel=state.days.length?state.days[0].date:null;
   }
   var mergeSkipped=0;
+  // Project renamed (note_fields_from.source_project → source_project): move the saved card's id first.
+  function applyProjectRenames(days){
+    days.forEach(function(od){
+      var day=state.days.find(function(d){return d.date===od.date;});
+      if(!day) return;
+      (od.entries||[]).forEach(function(oe){
+        var prior=oe.note_fields_from, oldSp=prior && prior.source_project;
+        if(!oldSp || !oe.source_project || oldSp===oe.source_project) return;
+        if(day.entries.some(function(e){return e.source_project===oe.source_project;})) return;
+        var card=day.entries.find(function(e){return e.source_project===oldSp;});
+        if(card) card.source_project=oe.source_project;
+      });
+    });
+  }
+
   function mergeIn(days){
     mergeSkipped=0;
+    applyProjectRenames(days);
     // Explicit dated relocation only. Carry browser edits with the old card.
     days.forEach(function(od){
       (od.entries||[]).forEach(function(oe){
@@ -528,6 +544,7 @@
 
   // Requested corrections apply to matching saved projects even on another selected date.
   function syncExistingNotes(days){
+    applyProjectRenames(days);
     days.forEach(function(incoming){
       var day=state.days.find(function(item){return item.date===incoming.date;});
       if(!day) return;
@@ -535,7 +552,7 @@
         if(!source.sync_existing_note || !source.source_project) return;
         var card=day.entries.find(function(item){return item.source_project===source.source_project;});
         if(!card) return;
-        ["work","brief","desc","link","title","ko","yt","file"].forEach(function(key){
+        ["work","brief","desc","link","title","ko","yt","file","label","folder"].forEach(function(key){
           var prior=source.note_fields_from;
           if(!prior || !Object.prototype.hasOwnProperty.call(prior,key)) return;
           if(card[key]===prior[key] || !card[key]) card[key]=source[key];
